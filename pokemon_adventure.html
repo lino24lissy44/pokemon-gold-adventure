@@ -943,6 +943,86 @@
         if (e.key === 'Enter') sendAction();
     });
 </script>
+<script>
+const screen = document.getElementById('screen');
+const input = document.getElementById('player-input');
+const enemySprite = document.getElementById('enemy-sprite');
+const enemyLabel = document.getElementById('enemy-label');
+const enemyHpBox = document.getElementById('enemy-hp-box');
+const enemyHpBar = document.getElementById('enemy-hp');
 
+let gameState = {
+    location: "New Bark Town",
+    inBattle: false,
+    currentEnemy: null,
+    inventory: ["Potion x3", "Poké Ball x5"],
+    player: {
+        pokemon: {
+            name: "Cyndaquil",
+            level: 5,
+            hp: 20,
+            maxHp: 20,
+            moves: ["Tackle", "Leer", "Ember"]
+        }
+    }
+};
+
+const wildPokemon = [
+    {
+        name: "Sentret",
+        level: 3,
+        hp: 12,
+        sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/161.png"
+    },
+    {
+        name: "Pidgey",
+        level: 4,
+        hp: 14,
+        sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/16.png"
+    },
+    {
+        name: "Hoppip",
+        level: 3,
+        hp: 10,
+        sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/187.png"
+    },
+    {
+        name: "Wooper",
+        level: 5,
+        hp: 16,
+        sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/194.png"
+    }
+];
+
+input.addEventListener('keypress', function(event) {
+    if(event.key === 'Enter') {
+        sendAction();
+    }
+});
+
+function appendMessage(sender, text) {
+    const p = document.createElement('p');
+    p.innerHTML = `<strong>${sender}:</strong> ${text}`;
+    screen.appendChild(p);
+    screen.scrollTop = screen.scrollHeight;
+}
+
+function sendAction() {
+    const action = input.value.trim().toLowerCase();
+
+    if(!action) return;
+
+    appendMessage('LINO', action);
+
+    input.value = '';
+
+    if(gameState.inBattle) {
+        handleBattleAction(action);
+        return;
+    }
+
+    handleExploration(action);
+}
+</script>
 </body>
 </html>
