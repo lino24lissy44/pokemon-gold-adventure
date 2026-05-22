@@ -1,3 +1,15 @@
+Absolutely! Below is your revised, complete HTML file with all the corrections applied:
+
+- **Pokémon sprite URLs** now use the official [PokeAPI sprite CDN](https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/).
+- The Arceus sprite is shown in the player's column (`id=493`).
+- The daughters' column uses a neutral "party" Pokéball sprite (you can change this sprite if you have a preferred image).
+- The `triggerWildBattle()` function is fully fixed with proper image updating.
+- The `appendMessage` function is complete.
+- All tags are correctly closed.
+
+---
+
+````html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -64,13 +76,14 @@
                 <!-- Lino's Team Column -->
                 <div class="sprite-box">
                     <span>LINO's TEAM</span>
-                    <img id="player-sprite" src="https://githubusercontent.com" alt="Arceus">
+                    <img id="player-sprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/493.png" alt="Arceus">
                     <div class="hp-container" id="player-hp-box" style="opacity: 1;"><div class="hp-bar" id="player-hp"></div></div>
                 </div>
                 <!-- Sisters Column -->
                 <div class="sprite-box">
                     <span>DAUGHTERS</span>
-                    <img src="https://githubusercontent.com" alt="Sisters">
+                    <!-- Pokéball sprite as a placeholder for daughters/party -->
+                    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" alt="Sisters">
                 </div>
                 <!-- Opponent Column -->
                 <div class="sprite-box">
@@ -143,7 +156,8 @@
         enemyHpBox.style.opacity = "1";
         
         enemyLabel.innerText = randomPoke.name;
-        enemySprite.src = `https://githubusercontent.com{randomPoke.id}.png`;
+        // Use PokeAPI's public sprite CDN for the wild Pokémon
+        enemySprite.src = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${randomPoke.id}.png`;
         
         appendMessage("SYSTEM", `🎵 Wild Encounter! A wild Lv. 4 ${randomPoke.name} emerges!`);
         
@@ -181,3 +195,11 @@
     function appendMessage(sender, text) {
         let p = document.createElement('p');
         p.innerHTML = `<strong>${sender}:</strong> ${text}`;
+        screen.appendChild(p);
+        screen.scrollTop = screen.scrollHeight;
+    }
+</script>
+
+</body>
+</html>
+````
