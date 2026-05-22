@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pokémon Gold: Mythical Journey (HP Bar Edition)</title>
+    <style>
+        /* Retro Game Boy Styling */
+        * { box-sizing: border-box; font-family: 'Courier New', Courier, monospace; }
+        body { background: #1a1a1a; color: #fff; margin: 0; padding: 10px; display: flex; flex-direction: column; height: 100vh; justify-content: center; align-items: center; }
+        
+        /* Game Boy Chassis Frame */
+        #gb-body { max-width: 450px; width: 100%; background: #9da3a8; border: 6px solid #757c81; border-radius: 10px 10px 50px 10px; box-shadow: inset -5px -5px 0px #505558, 0px 10px 20px rgba(0,0,0,0.5); padding: 15px; display: flex; flex-direction: column; height: 100%; justify-content: space-between; }
+        
+        /* Game Boy Screen Frame */
+        #screen-bezel { background: #6c7075; border-radius: 5px; padding: 12px 12px 5px 12px; border: 3px solid #4a4d51; margin-bottom: 5px; }
+        
+        /* Visual Display Port (Top of Screen) */
+        #visual-viewport { height: 135px; background: #8b956d; border: 4px solid #7c8563; border-bottom: none; display: flex; justify-content: space-around; align-items: center; padding: 5px; overflow: hidden; }
+        .sprite-box { text-align: center; font-size: 10px; color: #0f1108; font-weight: bold; width: 33%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .sprite-box img { height: 60px; width: 60px; image-rendering: pixelated; filter: contrast(1.5) brightness(0.9); mix-blend-mode: multiply; }
+        
+        /* Dynamic Retro Health Bar Styling */
+        .hp-container { width: 90%; background: transparent; border: 1px solid #0f1108; height: 8px; margin-top: 4px; padding: 1px; display: flex; align-items: center; opacity: 0; transition: opacity 0.3s; }
+        .hp-bar { height: 100%; width: 100%; background: #0f1108; transition: width 0.8s ease-in-out; }
+        
+        /* Game Boy Matrix Text Screen (Green Tint) */
+        #screen { height: 165px; background: #8b956d; color: #0f1108; padding: 12px; overflow-y: auto; font-weight: bold; border: 4px solid #7c8563; font-size: 13px; line-height: 1.4; border-radius: 0 0 2px 2px; }
+        #screen p { margin: 0 0 10px 0; }
+        
+        /* Party Status Box */
+        #party-hud { background: #7c8563; border: 2px solid #0f1108; color: #0f1108; padding: 6px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; font-size: 10px; text-align: center; margin-bottom: 6px; border-radius: 2px; font-weight: bold; }
+        .party-member { border: 1px dashed #0f1108; padding: 2px; }
+        
+        /* Interactive Controls Area */
+        #controls { display: flex; flex-direction: column; gap: 8px; }
+        #input-line { display: flex; gap: 8px; }
+        input[type="text"] { flex-grow: 1; padding: 12px; border: 3px solid #4a4d51; border-radius: 6px; background: #2b2b2b; color: #00ff66; font-size: 16px; font-weight: bold; }
+        
+        /* Game Boy Buttons */
+        .btn-action { padding: 12px 16px; border: none; background: #a81c1c; color: #fff; font-weight: bold; font-size: 15px; border-radius: 6px; cursor: pointer; box-shadow: 0 4px #611010; text-transform: uppercase; }
+        .btn-action:active { box-shadow: 0 1px #611010; transform: translateY(3px); }
+        .btn-battle { background: #205ca8; box-shadow: 0 4px #12345e; }
+        .btn-battle:active { box-shadow: 0 1px #12345e; }
+
+        #screen::-webkit-scrollbar { width: 6px; }
+        #screen::-webkit-scrollbar-thumb { background: #0f1108; border-radius: 3px; }
+    </style>
+</head>
+<body>
+
+<div id="gb-body">
+    <div>
+        <div id="screen-bezel">
+            <!-- Party HUD Tracker -->
+            <div id="party-hud">
+                <div class="party-member">Lino: Arceus<br>Lv:80 HP:100%</div>
+                <div class="party-member">Mia: Eevee<br>Lv:5  HP:100%</div>
+                <div class="party-member">Alina: Skitty<br>Lv:5  HP:100%</div>
+            </div>
+
+            <!-- Graphic Visual Viewport -->
+            <div id="visual-viewport">
+                <!-- Lino's Team Column -->
+                <div class="sprite-box">
+                    <span>LINO's TEAM</span>
+                    <img id="player-sprite" src="https://githubusercontent.com" alt="Arceus">
+                    <div class="hp-container" id="player-hp-box" style="opacity: 1;"><div class="hp-bar" id="player-hp"></div></div>
+                </div>
+                <!-- Sisters Column -->
+                <div class="sprite-box">
+                    <span>DAUGHTERS</span>
+                    <img src="https://githubusercontent.com" alt="Sisters">
+                </div>
+                <!-- Opponent Column -->
+                <div class="sprite-box">
+                    <span id="enemy-label">PROF. ELM</span>
+                    <img id="enemy-sprite" src="https://githubusercontent.com" alt="Professor">
+                    <!-- Target HP Bar Container -->
+                    <div class="hp-container" id="enemy-hp-box"><div class="hp-bar" id="enemy-hp"></div></div>
+                </div>
+            </div>
+
+            <!-- Green Matrix Text Screen -->
+            <div id="screen">
+                <p>[SYSTEM]: Core Engine V3 Online.</p>
+                <p>[STORY]: You stand in Professor Elm's lab. Arceus floats calmly. Mia logs tactical data while Alina feeds Skitty.</p>
+                <p>Professor Elm: "An incredible bond! Good luck out there, Lino!"</p>
+                <p><em>Type your movements or tap <strong>Trigger Wild Battle</strong> to encounter wild Johto Pokémon!</em></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Handheld Control Buttons -->
+    <div id="controls">
+        <div id="input-line">
+            <input type="text" id="player-input" placeholder="What will Lino do?..." autocomplete="off">
+            <button class="btn-action" onclick="sendAction()">Go</button>
+        </div>
+        <button class="btn-action btn-battle" onclick="triggerWildBattle()">⚔️ Trigger Wild Battle</button>
+    </div>
+</div>
+
+<script>
+    const screen = document.getElementById('screen');
+    const input = document.getElementById('player-input');
+    const enemySprite = document.getElementById('enemy-sprite');
+    const enemyLabel = document.getElementById('enemy-label');
+    const enemyHpBox = document.getElementById('enemy-hp-box');
+    const enemyHpBar = document.getElementById('enemy-hp');
+
+    const johtoWilds = [
+        {name: "SENTRET", id: 161, cute: true, weakness: "Fighting type moves"},
+        {name: "PIDGEY", id: 16, cute: true, weakness: "Electric/Rock type vulnerabilities"},
+        {name: "RATTATA", id: 19, cute: false, weakness: "Standard Physical hits"},
+        {name: "HOPPIP", id: 187, cute: true, weakness: "Severe 4x Ice flaw"},
+        {name: "MARILL", id: 183, cute: true, weakness: "Grass/Electric exposure"},
+        {name: "WOOPER", id: 194, cute: true, weakness: "Total 4x Grass blindspot"}
+    ];
+
+    input.addEventListener("keypress", function(event) {
+        if (event.key === "Enter") { sendAction(); }
+    });
+
+    function sendAction() {
+        let action = input.value.trim();
+        if (!action) return;
+        
+        appendMessage("LINO", action);
+        input.value = ""; 
+
+        setTimeout(() => {
+            appendMessage("STORY", `Lino walks ahead. Arceus paths flawlessly around obstacles while Mia maps out the routes.`);
+        }, 600);
+    }
+
+    // Fully graphical encounter with responsive health drain
+    function triggerWildBattle() {
+        const randomPoke = johtoWilds[Math.floor(Math.random() * johtoWilds.length)];
+        
+        // Reset and show HP Bar
+        enemyHpBar.style.width = "100%";
+        enemyHpBox.style.opacity = "1";
+        
+        enemyLabel.innerText = randomPoke.name;
+        enemySprite.src = `https://githubusercontent.com{randomPoke.id}.png`;
+        
+        appendMessage("SYSTEM", `🎵 Wild Encounter! A wild Lv. 4 ${randomPoke.name} emerges!`);
+        
+        setTimeout(() => {
+            appendMessage("MIA", `"Dad! Adjust strategy for ${randomPoke.name}. Its type yields a clear ${randomPoke.weakness}!"`);
+        }, 800);
+
+        setTimeout(() => {
+            if(randomPoke.cute) {
+                appendMessage("ALINA", `"Look at the little HP bar! Please go easy on it, Dad!"`);
+            } else {
+                appendMessage("ALINA", `"That ${randomPoke.name} doesn't stand a chance against Arceus!"`);
+            }
+        }, 1600);
+
+        setTimeout(() => {
+            appendMessage("STORY", `Arceus executes Judgment! A beam of intense light tears across the screen.`);
+            
+            // Visual Health bar animation drains down to 0%
+            enemyHpBar.style.width = "0%";
+            
+            setTimeout(() => {
+                appendMessage("SYSTEM", `The wild ${randomPoke.name} fainted completely! Gained 999 EXP.`);
+                
+                // Clear state back to exploration after combat finishes
+                setTimeout(() => {
+                    enemyHpBox.style.opacity = "0";
+                    enemyLabel.innerText = "EXPLORING";
+                    enemySprite.src = "https://githubusercontent.com";
+                }, 1000);
+            }, 800); // Wait for the transition to finish drawing down
+        }, 2400);
+    }
+
+    function appendMessage(sender, text) {
+        let p = document.createElement('p');
+        p.innerHTML = `<strong>${sender}:</strong> ${text}`;
