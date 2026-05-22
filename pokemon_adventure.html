@@ -3,148 +3,84 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Pokémon Gold: Mythical Journey (Enhanced Adventure)</title>
+    <title>Pokémon Gold: Mythical Journey (Game Boy Edition)</title>
     <style>
-        /* Retro Game Boy Styling */
         * { box-sizing: border-box; font-family: 'Courier New', Courier, monospace; }
+        
         body { 
             background: #1a1a1a; 
             color: #fff; 
             margin: 0; 
-            padding: 10px; 
+            padding: 20px; 
             display: flex; 
-            flex-direction: column; 
-            min-height: 100vh; 
-            justify-content: center; 
+            justify-content: center;
             align-items: center;
-            overflow-y: auto;
+            min-height: 100vh;
+            font-size: 14px;
         }
         
-        /* Game Boy Chassis Frame - Responsive */
-        #gb-body { 
-            max-width: 520px; 
-            width: 95vw;
-            background: #9da3a8; 
-            border: 6px solid #757c81; 
-            border-radius: 10px 10px 50px 10px; 
-            box-shadow: inset -5px -5px 0px #505558, 0px 10px 20px rgba(0,0,0,0.8);
-            padding: 15px;
-        }
-        
-        /* Game Boy Screen Frame */
-        #screen-bezel { 
-            background: #6c7075; 
-            border-radius: 5px; 
-            padding: 12px; 
-            border: 3px solid #4a4d51; 
-            margin-bottom: 5px; 
-        }
-        
-        /* Visual Display Port (Top of Screen) */
-        #visual-viewport { 
-            height: 140px; 
-            background: #8b956d; 
-            border: 4px solid #7c8563; 
-            border-bottom: none; 
-            display: flex; 
-            justify-content: space-around; 
-            align-items: center; 
-            padding: 5px; 
-            overflow: hidden;
+        /* Game Boy Device */
+        .gameboy {
+            width: 300px;
+            background: linear-gradient(145deg, #9da3a8, #7d8388);
+            border: 15px solid #8d9399;
+            border-radius: 20px;
+            box-shadow: 
+                0 20px 60px rgba(0,0,0,0.9),
+                inset -5px -5px 15px rgba(0,0,0,0.5),
+                inset 5px 5px 15px rgba(255,255,255,0.3);
+            padding: 20px;
             position: relative;
         }
 
-        /* Loading spinner */
-        .spinner {
-            display: none;
-            width: 40px;
-            height: 40px;
-            border: 4px solid #0f1108;
-            border-top-color: transparent;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
+        /* Brand name */
+        .gameboy::before {
+            content: "NINTENDO";
             position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            color: #0f1108;
+            letter-spacing: 2px;
         }
 
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        .sprite-box { 
-            text-align: center; 
-            font-size: 11px; 
-            color: #0f1108; 
-            font-weight: bold; 
-            width: 30%;
-            display: flex; 
-            flex-direction: column; 
-            align-items: center; 
-            justify-content: center;
-            position: relative;
-        }
-
-        .sprite-box img { 
-            height: 60px; 
-            width: 60px; 
-            image-rendering: pixelated; 
-            filter: contrast(1.5) brightness(0.9); 
-            mix-blend-mode: multiply;
-            min-height: 60px;
-        }
-
-        .sprite-box img.error {
-            content: '?';
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #7c8563;
-            font-size: 30px;
-        }
-        
-        /* Dynamic Retro Health Bar Styling */
-        .hp-container { 
-            width: 90%; 
-            background: transparent; 
-            border: 1px solid #0f1108; 
-            height: 8px; 
-            margin-top: 4px; 
-            padding: 1px; 
-            display: flex; 
-            align-items: center; 
-            opacity: 0; 
-            transition: opacity 0.3s ease-in-out;
-        }
-
-        .hp-bar { 
-            height: 100%; 
-            width: 100%; 
-            background: #0f1108; 
-            transition: width 0.8s ease-in-out;
-        }
-
-        .hp-label {
+        .gameboy::after {
+            content: "GAME BOY";
+            position: absolute;
+            top: 24px;
+            left: 20px;
             font-size: 8px;
             color: #0f1108;
-            margin-top: 2px;
+            letter-spacing: 1px;
         }
-        
-        /* Game Boy Matrix Text Screen (Green Tint) */
+
+        /* Screen */
+        #screen-container {
+            background: #6c7075;
+            border: 8px solid #505558;
+            border-radius: 8px;
+            padding: 8px;
+            margin-bottom: 20px;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+        }
+
+        /* Text Screen */
         #screen { 
-            height: 160px; 
-            background: #8b956d; 
-            color: #0f1108; 
-            padding: 12px; 
-            overflow-y: auto; 
-            font-weight: bold; 
-            border: 4px solid #7c8563; 
-            font-size: 11px; 
-            line-height: 1.4; 
-            border-radius: 0 0 4px 4px;
+            height: 140px;
+            background: #8b956d;
+            color: #0f1108;
+            padding: 8px;
+            overflow-y: auto;
+            font-weight: bold;
+            border: 2px solid #7c8563;
+            font-size: 9px;
+            line-height: 1.2;
             scroll-behavior: smooth;
         }
 
-        #screen p { 
-            margin: 0 0 6px 0;
+        #screen p {
+            margin: 2px 0;
             word-wrap: break-word;
         }
 
@@ -152,306 +88,441 @@
         #screen p.story { color: #0f1108; }
         #screen p.character { color: #0f1108; font-style: italic; }
         #screen p.victory { color: #1a3a1a; font-weight: bold; }
-        
-        /* Party Status Box */
-        #party-hud { 
-            background: #7c8563; 
-            border: 2px solid #0f1108; 
-            color: #0f1108; 
-            padding: 6px; 
-            display: grid; 
-            grid-template-columns: repeat(3, 1fr); 
-            gap: 4px; 
-            font-size: 9px; 
+
+        /* Pixel Character Display */
+        #character-display {
+            height: 80px;
+            background: #8b956d;
+            border: 2px solid #7c8563;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            padding: 5px;
+            image-rendering: pixelated;
+        }
+
+        .pixel-char {
+            width: 35px;
+            height: 45px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 12"><rect x="0" y="0" width="8" height="2" fill="%23FF6600"/><rect x="1" y="2" width="6" height="2" fill="%23FFB366"/><rect x="2" y="4" width="4" height="2" fill="%23FF8800"/><rect x="1" y="6" width="6" height="1" fill="%23FF6600"/><rect x="2" y="7" width="1" height="2" fill="%236666FF"/><rect x="5" y="7" width="1" height="2" fill="%236666FF"/><rect x="3" y="9" width="2" height="3" fill="%23CCCCCC"/></svg>');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            animation: walk 0.8s steps(2) infinite;
+        }
+
+        .pixel-char.idle {
+            animation: none;
+        }
+
+        .pixel-char.lino {
+            filter: hue-rotate(0deg);
+        }
+
+        .pixel-char.mia {
+            filter: hue-rotate(20deg);
+        }
+
+        .pixel-char.alina {
+            filter: hue-rotate(280deg);
+        }
+
+        @keyframes walk {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-2px); }
+        }
+
+        /* Party Status */
+        #party-hud {
+            background: #7c8563;
+            border: 2px solid #0f1108;
+            color: #0f1108;
+            padding: 4px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+            font-size: 7px;
             text-align: center;
             margin-bottom: 8px;
         }
 
-        .party-member { 
-            border: 1px dashed #0f1108; 
+        .party-member {
+            border: 1px dashed #0f1108;
             padding: 2px;
             background: rgba(255,255,255,0.1);
             cursor: pointer;
             transition: background 0.2s;
         }
 
-        .party-member:hover {
-            background: rgba(255,255,255,0.3);
+        .party-member:hover { background: rgba(255,255,255,0.3); }
+        .party-member.active { background: rgba(255,255,255,0.5); font-weight: bold; }
+        .party-member.fainted { opacity: 0.4; text-decoration: line-through; }
+
+        /* HP Bar */
+        .hp-bar-container {
+            width: 100%;
+            background: #0f1108;
+            border: 1px solid #0f1108;
+            height: 4px;
+            margin: 1px 0;
         }
 
-        .party-member.active {
-            background: rgba(255,255,255,0.5);
+        .hp-bar {
+            height: 100%;
+            background: #0f1108;
+            transition: width 0.3s;
+        }
+
+        /* Puzzle Modal */
+        #puzzle-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .puzzle-box {
+            background: #8b956d;
+            border: 4px solid #7c8563;
+            padding: 12px;
+            border-radius: 8px;
+            max-width: 350px;
+            color: #0f1108;
+            box-shadow: 0 0 20px rgba(0,0,0,0.9);
+        }
+
+        .puzzle-title {
+            font-size: 11px;
             font-weight: bold;
+            margin-bottom: 8px;
+            text-align: center;
+            border-bottom: 1px solid #0f1108;
+            padding-bottom: 4px;
         }
 
-        .party-member.fainted {
-            opacity: 0.5;
-            text-decoration: line-through;
+        .puzzle-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin-bottom: 8px;
         }
 
-        /* Inventory Badge */
-        #inventory-badge {
-            position: absolute;
-            top: 5px;
-            right: 10px;
-            background: #a81c1c;
-            color: #fff;
-            padding: 2px 6px;
-            font-size: 9px;
+        .puzzle-tile {
+            width: 100%;
+            aspect-ratio: 1;
+            background: #7c8563;
+            border: 2px solid #0f1108;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .puzzle-tile:hover { background: #9aa975; transform: scale(0.95); }
+        .puzzle-tile.selected { background: #a81c1c; color: #fff; }
+
+        .puzzle-buttons {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+        }
+
+        /* Game Boy D-Pad */
+        .dpad-section {
+            display: flex;
+            justify-content: flex-start;
+            gap: 15px;
+            margin-bottom: 15px;
+            padding: 0 10px;
+        }
+
+        .dpad {
+            display: grid;
+            grid-template-areas:
+                ". up ."
+                "left mid right"
+                ". down .";
+            grid-template-columns: 20px 20px 20px;
+            grid-template-rows: 20px 20px 20px;
+            gap: 3px;
+        }
+
+        .dpad-btn {
+            background: #6b4423;
+            border: 2px solid #3d2810;
             border-radius: 3px;
+            cursor: pointer;
+            font-size: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             font-weight: bold;
-        }
-        
-        /* Interactive Controls Area */
-        #controls { 
-            display: flex; 
-            flex-direction: column; 
-            gap: 8px;
-            margin-top: 10px;
+            color: #c9a887;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+            transition: all 0.1s;
         }
 
-        #input-line { 
-            display: flex; 
-            gap: 8px;
-            flex-wrap: wrap;
-        }
+        .dpad-btn:active { transform: translateY(1px); box-shadow: 0 1px 2px rgba(0,0,0,0.5); }
 
-        input[type="text"] { 
-            flex-grow: 1;
-            min-width: 120px;
-            padding: 12px; 
-            border: 3px solid #4a4d51; 
-            border-radius: 6px; 
-            background: #2b2b2b; 
-            color: #00ff66; 
-            font-size: 13px; 
-            font-weight: bold;
-        }
+        .dpad-btn#up { grid-area: up; }
+        .dpad-btn#down { grid-area: down; }
+        .dpad-btn#left { grid-area: left; }
+        .dpad-btn#right { grid-area: right; }
+        .dpad-btn#mid { grid-area: mid; background: #8d7061; cursor: default; }
 
-        input[type="text"]:focus {
-            outline: none;
-            border-color: #00ff66;
-            box-shadow: 0 0 10px rgba(0,255,102,0.3);
-        }
-
-        input[type="text"]:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
-        
         /* Game Boy Buttons */
-        .btn-action { 
-            padding: 12px 16px; 
-            border: none; 
-            background: #a81c1c; 
-            color: #fff; 
-            font-weight: bold; 
-            font-size: 14px; 
-            border-radius: 6px; 
-            cursor: pointer; 
-            box-shadow: 0 4px #611010; 
-            text-transform: uppercase;
+        .buttons-section {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            padding: 0 10px;
+            margin-bottom: 15px;
+        }
+
+        .btn-circular {
+            width: 30px;
+            height: 30px;
+            border: none;
+            border-radius: 50%;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 12px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.6);
             transition: all 0.1s;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 5px;
         }
 
-        .btn-action:hover:not(:disabled) { 
+        .btn-circular:active { transform: translateY(2px); box-shadow: 0 1px 3px rgba(0,0,0,0.6); }
+
+        #btn-a {
             background: #c91e1e;
+            box-shadow: 0 3px 8px rgba(201,30,30,0.4);
         }
 
-        .btn-action:active:not(:disabled) { 
-            box-shadow: 0 1px #611010; 
-            transform: translateY(3px); 
+        #btn-b {
+            background: #ffd700;
+            color: #000;
+            box-shadow: 0 3px 8px rgba(255,215,0,0.4);
         }
 
-        .btn-action:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-            box-shadow: 0 2px #611010;
-        }
-
-        .btn-battle { 
-            background: #205ca8; 
-            box-shadow: 0 4px #12345e;
-        }
-
-        .btn-battle:hover:not(:disabled) { 
-            background: #2876c4;
-        }
-
-        .btn-battle:active:not(:disabled) { 
-            box-shadow: 0 1px #12345e; 
-        }
-
-        .btn-pokemon {
-            background: #0b8c1a;
-            box-shadow: 0 4px #064d0f;
-        }
-
-        .btn-pokemon:hover:not(:disabled) {
-            background: #0da821;
-        }
-
-        .btn-pokemon:active:not(:disabled) {
-            box-shadow: 0 1px #064d0f;
-        }
-
-        .btn-attack-types {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 6px;
-            width: 100%;
-        }
-
-        .btn-attack-types button {
-            padding: 8px 12px;
-            font-size: 12px;
-        }
-
-        .button-row {
+        /* Select/Start Buttons */
+        .select-start {
             display: flex;
             gap: 8px;
-            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 15px;
         }
 
-        #screen::-webkit-scrollbar { width: 6px; }
-        #screen::-webkit-scrollbar-thumb { background: #0f1108; border-radius: 3px; }
-        #screen::-webkit-scrollbar-track { background: #8b956d; }
+        .btn-select-start {
+            padding: 6px 14px;
+            background: #6b6b6b;
+            border: 2px solid #3d3d3d;
+            color: #ccc;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 8px;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+            transition: all 0.1s;
+        }
 
-        /* Responsive Design */
+        .btn-select-start:active { transform: translateY(1px); }
+
+        /* Input and Control Buttons */
+        #input-container {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 8px;
+        }
+
+        #player-input {
+            flex: 1;
+            padding: 4px 6px;
+            border: 2px solid #3d3d3d;
+            background: #2b2b2b;
+            color: #00ff66;
+            font-size: 8px;
+            font-weight: bold;
+        }
+
+        /* Control Buttons */
+        #control-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+            margin-bottom: 10px;
+        }
+
+        .btn-control {
+            padding: 6px;
+            background: #205ca8;
+            border: 2px solid #12345e;
+            color: #fff;
+            font-weight: bold;
+            font-size: 8px;
+            cursor: pointer;
+            border-radius: 3px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+            transition: all 0.1s;
+            text-transform: uppercase;
+        }
+
+        .btn-control:hover { background: #2876c4; }
+        .btn-control:active { transform: translateY(1px); }
+        .btn-control:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .btn-control.red {
+            background: #a81c1c;
+            border-color: #611010;
+        }
+
+        .btn-control.red:hover { background: #c91e1e; }
+
+        .btn-control.green {
+            background: #0b8c1a;
+            border-color: #064d0f;
+        }
+
+        .btn-control.green:hover { background: #0da821; }
+
+        .btn-control.brown {
+            background: #8c5c0b;
+            border-color: #4d320a;
+        }
+
+        .btn-control.brown:hover { background: #b07a0f; }
+
+        /* Attack Buttons */
+        #attack-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+            display: none;
+            margin-bottom: 10px;
+        }
+
+        #attack-buttons button {
+            padding: 6px;
+            background: #205ca8;
+            border: 2px solid #12345e;
+            color: #fff;
+            font-weight: bold;
+            font-size: 8px;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+
+        #attack-buttons button:hover { background: #2876c4; }
+
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-thumb { background: #0f1108; }
+        ::-webkit-scrollbar-track { background: #8b956d; }
+
         @media (max-width: 480px) {
-            #gb-body {
-                padding: 10px;
-            }
-
-            #visual-viewport {
-                height: 120px;
-            }
-
-            .sprite-box img {
-                height: 50px;
-                width: 50px;
-            }
-
-            #screen {
-                height: 140px;
-                font-size: 10px;
-            }
-
-            #party-hud {
-                font-size: 8px;
-                gap: 2px;
-                padding: 4px;
-            }
-
-            .btn-action {
-                padding: 10px 12px;
-                font-size: 12px;
-            }
-
-            input[type="text"] {
-                font-size: 12px;
-            }
-        }
-
-        @media (max-width: 320px) {
-            #visual-viewport {
-                height: 100px;
-            }
-
-            .sprite-box img {
-                height: 40px;
-                width: 40px;
-            }
-
-            #screen {
-                height: 120px;
-                font-size: 9px;
-                padding: 8px;
-            }
-
-            #party-hud {
-                font-size: 7px;
-            }
+            .gameboy { width: 280px; padding: 15px; }
+            #screen { height: 120px; font-size: 8px; }
+            .btn-circular { width: 26px; height: 26px; }
+            .pixel-char { width: 30px; height: 40px; }
         }
     </style>
 </head>
 <body>
 
-<div id="gb-body">
-    <div id="screen-bezel">
-        <!-- Party HUD Tracker -->
+<div class="gameboy">
+    <!-- Screen Container -->
+    <div id="screen-container">
+        <!-- Character Display -->
+        <div id="character-display">
+            <div class="pixel-char lino idle" title="Lino"></div>
+            <div class="pixel-char mia" title="Mia"></div>
+            <div class="pixel-char alina" title="Alina"></div>
+        </div>
+
+        <!-- Party HUD -->
         <div id="party-hud">
-            <div class="party-member active" id="party-0" onclick="switchPokemon(0)">Arceus<br>Lv:50 HP:100%</div>
-            <div class="party-member" id="party-1" onclick="switchPokemon(1)">Eevee<br>Lv:15 HP:100%</div>
-            <div class="party-member" id="party-2" onclick="switchPokemon(2)">Skitty<br>Lv:15 HP:100%</div>
+            <div class="party-member active" id="party-0" onclick="switchPokemon(0)">Arceus<br>Lv:50</div>
+            <div class="party-member" id="party-1" onclick="switchPokemon(1)">Eevee<br>Lv:15</div>
+            <div class="party-member" id="party-2" onclick="switchPokemon(2)">Skitty<br>Lv:15</div>
         </div>
 
-        <!-- Graphic Visual Viewport -->
-        <div id="visual-viewport">
-            <div id="inventory-badge" style="display: none;">Caught: <span id="caught-count">0</span></div>
-            <div class="spinner" id="loading-spinner"></div>
-            
-            <!-- Lino's Team Column -->
-            <div class="sprite-box">
-                <span>LINO's TEAM</span>
-                <img id="player-sprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/493.png" alt="Arceus" title="Arceus">
-                <div class="hp-container" id="player-hp-box" style="opacity: 1;">
-                    <div class="hp-bar" id="player-hp"></div>
-                </div>
-                <div class="hp-label" id="player-hp-text">100%</div>
-            </div>
-
-            <!-- Sisters Column -->
-            <div class="sprite-box">
-                <span>DAUGHTERS</span>
-                <img id="daughters-sprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" alt="Party Status" title="Party Members">
-            </div>
-
-            <!-- Opponent Column -->
-            <div class="sprite-box">
-                <span id="enemy-label">EXPLORING</span>
-                <img id="enemy-sprite" src="https://via.placeholder.com/60?text=?" alt="Wild Pokémon" title="Enemy Pokémon">
-                <div class="hp-container" id="enemy-hp-box">
-                    <div class="hp-bar" id="enemy-hp"></div>
-                </div>
-                <div class="hp-label" id="enemy-hp-text">0%</div>
-            </div>
-        </div>
-
-        <!-- Green Matrix Text Screen -->
+        <!-- Text Screen -->
         <div id="screen">
-            <p class="system">[SYSTEM]: Core Engine V5 Online.</p>
-            <p class="story">[STORY]: Lino travels with Arceus, Eevee & Skitty on an epic adventure through Johto!</p>
-            <p class="character">Click party members to switch Pokémon in battle!</p>
-            <p class="system"><em>Type movements or trigger a Wild Battle!</em></p>
+            <p class="system">[GAME BOY]</p>
+            <p class="story">Lino's adventure through Johto begins!</p>
         </div>
     </div>
 
-    <!-- Handheld Control Buttons -->
-    <div id="controls">
-        <div id="input-line">
-            <input type="text" id="player-input" placeholder="What will Lino do?..." autocomplete="off">
-            <button class="btn-action" id="go-btn" onclick="sendAction()">Go</button>
+    <!-- D-Pad and Buttons -->
+    <div class="dpad-section">
+        <div class="dpad">
+            <div class="dpad-btn" id="up">↑</div>
+            <div class="dpad-btn" id="down">↓</div>
+            <div class="dpad-btn" id="left">←</div>
+            <div class="dpad-btn" id="right">→</div>
+            <div class="dpad-btn" id="mid"></div>
         </div>
-        <div id="battle-buttons">
-            <button class="btn-action btn-battle" id="battle-btn" onclick="triggerWildBattle()">⚔️ Wild Battle</button>
-            <button class="btn-action btn-pokemon" id="center-btn" onclick="visitPokeCenter()">🏥 Pokémon Center</button>
+
+        <div class="buttons-section">
+            <button class="btn-circular" id="btn-a" title="Button A">A</button>
+            <button class="btn-circular" id="btn-b" title="Button B">B</button>
         </div>
-        <div id="attack-buttons" class="btn-attack-types" style="display: none;">
-            <button class="btn-action" id="move1" onclick="executeAttack(0)">Move 1</button>
-            <button class="btn-action" id="move2" onclick="executeAttack(1)">Move 2</button>
-            <button class="btn-action" id="catch-btn" onclick="executeAttack('catch')">🔴 Catch</button>
-            <button class="btn-action" onclick="executeAttack('flee')">🏃 Flee</button>
+    </div>
+
+    <!-- Select/Start Buttons -->
+    <div class="select-start">
+        <button class="btn-select-start">SELECT</button>
+        <button class="btn-select-start">START</button>
+    </div>
+
+    <!-- Input and Control -->
+    <div id="input-container">
+        <input type="text" id="player-input" placeholder="Enter..." maxlength="20">
+        <button class="btn-control" id="go-btn" onclick="sendAction()" style="flex: 0 0 35px;">GO</button>
+    </div>
+
+    <!-- Control Buttons -->
+    <div id="control-buttons">
+        <button class="btn-control red" id="battle-btn" onclick="triggerWildBattle()">⚔ Battle</button>
+        <button class="btn-control green" id="center-btn" onclick="visitPokeCenter()">🏥 Center</button>
+        <button class="btn-control brown" id="puzzle-btn" onclick="startRandomPuzzle()">🧩 Puzzle</button>
+        <button class="btn-control red" id="catch-btn" onclick="executeAttack('catch')" style="display: none;">🔴 Catch</button>
+    </div>
+
+    <!-- Attack Buttons (hidden, shown during battle) -->
+    <div id="attack-buttons">
+        <button id="move1" onclick="executeAttack(0)">Move 1</button>
+        <button id="move2" onclick="executeAttack(1)">Move 2</button>
+        <button id="catch-attack" onclick="executeAttack('catch')">Catch</button>
+        <button onclick="executeAttack('flee')">Flee</button>
+    </div>
+</div>
+
+<!-- Puzzle Modal -->
+<div id="puzzle-overlay">
+    <div class="puzzle-box">
+        <div class="puzzle-title" id="puzzle-title">Puzzle</div>
+        <div class="puzzle-grid" id="puzzle-grid"></div>
+        <div class="puzzle-buttons">
+            <button class="btn-control green" onclick="solvePuzzle()">Submit</button>
+            <button class="btn-control red" onclick="closePuzzle()">Cancel</button>
         </div>
     </div>
 </div>
 
 <script>
-    // ============ EXPANDED GAME STATE ============
+    // ============ GAME STATE ============
     const gameState = {
         party: [
             {name: "Arceus", id: 493, level: 50, maxHp: 150, currentHp: 150, exp: 0, moves: ["Tackle", "Judgment"], movePower: [45, 200]},
@@ -460,37 +531,132 @@
         ],
         activePartyMember: 0,
         inBattle: false,
+        inPuzzle: false,
         currentEnemy: null,
         enemyHp: 0,
         enemyMaxHp: 50,
         experience: 0,
         caughtPokemon: [],
         battleTurns: 0,
-        pokeballsUsed: 0
+        puzzleCorrectAnswer: null
     };
 
-    // ============ EXPANDED POKÉMON DATABASE ============
+    // ============ POKÉMON DATABASE ============
     const johtoWilds = [
         {name: "SENTRET", id: 161, maxHp: 35, weakness: "Fighting", attackDmg: 8, catchRate: 0.3},
-        {name: "PIDGEY", id: 16, maxHp: 40, weakness: "Electric/Rock", attackDmg: 10, catchRate: 0.4},
+        {name: "PIDGEY", id: 16, maxHp: 40, weakness: "Electric", attackDmg: 10, catchRate: 0.4},
         {name: "RATTATA", id: 19, maxHp: 30, weakness: "Fighting", attackDmg: 12, catchRate: 0.5},
         {name: "HOPPIP", id: 187, maxHp: 35, weakness: "Ice", attackDmg: 7, catchRate: 0.35},
-        {name: "MARILL", id: 183, maxHp: 70, weakness: "Grass/Electric", attackDmg: 15, catchRate: 0.4},
+        {name: "MARILL", id: 183, maxHp: 70, weakness: "Electric", attackDmg: 15, catchRate: 0.4},
         {name: "WOOPER", id: 194, maxHp: 75, weakness: "Grass", attackDmg: 14, catchRate: 0.35},
-        {name: "LEDYBA", id: 165, maxHp: 35, weakness: "Fire/Flying/Rock", attackDmg: 9, catchRate: 0.45},
-        {name: "SPINARAK", id: 167, maxHp: 40, weakness: "Fire/Flying/Rock", attackDmg: 11, catchRate: 0.45},
-        {name: "CHINCHOU", id: 170, maxHp: 75, weakness: "Grass/Electric", attackDmg: 13, catchRate: 0.4},
-        {name: "HOOTHOOT", id: 163, maxHp: 60, weakness: "Electric/Ice/Rock", attackDmg: 10, catchRate: 0.4},
-        {name: "TOGEPI", id: 175, maxHp: 35, weakness: "Metal/Fire", attackDmg: 6, catchRate: 0.25},
+        {name: "LEDYBA", id: 165, maxHp: 35, weakness: "Fire", attackDmg: 9, catchRate: 0.45},
+        {name: "SPINARAK", id: 167, maxHp: 40, weakness: "Fire", attackDmg: 11, catchRate: 0.45},
+        {name: "CHINCHOU", id: 170, maxHp: 75, weakness: "Grass", attackDmg: 13, catchRate: 0.4},
+        {name: "HOOTHOOT", id: 163, maxHp: 60, weakness: "Electric", attackDmg: 10, catchRate: 0.4},
+        {name: "TOGEPI", id: 175, maxHp: 35, weakness: "Metal", attackDmg: 6, catchRate: 0.25},
         {name: "CLEFFA", id: 173, maxHp: 25, weakness: "Metal", attackDmg: 5, catchRate: 0.2}
     ];
 
-    // ============ AUDIO SYSTEM ============
+    // ============ PUZZLE SYSTEM ============
+    const puzzles = {
+        math: () => {
+            const a = Math.floor(Math.random() * 12) + 1;
+            const b = Math.floor(Math.random() * 12) + 1;
+            const correct = a + b;
+            const options = [correct, correct + Math.floor(Math.random() * 5) + 1, Math.max(1, correct - Math.floor(Math.random() * 5) - 1)].sort(() => Math.random() - 0.5);
+            return {
+                type: 'math',
+                title: `${a} + ${b} = ?`,
+                tiles: options.map(String),
+                answer: String(correct)
+            };
+        },
+        sequence: () => {
+            const options = ['13', '12', '11', '10'].sort(() => Math.random() - 0.5);
+            return {
+                type: 'sequence',
+                title: '1, 2, 3, 5, 8... next?',
+                tiles: options,
+                answer: '13'
+            };
+        },
+        memory: () => {
+            const items = ['⭐', '💎', '🎯', '🔥'];
+            const shuffled = [...items, ...items].sort(() => Math.random() - 0.5);
+            return {
+                type: 'memory',
+                title: 'Find matching pairs',
+                tiles: shuffled,
+                answer: null
+            };
+        }
+    };
+
+    function startRandomPuzzle() {
+        if (gameState.inBattle) {
+            appendMessage("SYSTEM", "End battle first!");
+            return;
+        }
+        gameState.inPuzzle = true;
+        const puzzleTypes = ['math', 'sequence', 'memory'];
+        const type = puzzleTypes[Math.floor(Math.random() * puzzleTypes.length)];
+        const puzzle = puzzles[type]();
+        gameState.puzzleCorrectAnswer = puzzle.answer;
+
+        document.getElementById('puzzle-title').textContent = puzzle.title;
+        const grid = document.getElementById('puzzle-grid');
+        grid.innerHTML = '';
+        grid.style.gridTemplateColumns = puzzle.tiles.length === 8 ? 'repeat(4, 1fr)' : 'repeat(3, 1fr)';
+
+        puzzle.tiles.forEach((tile, idx) => {
+            const btn = document.createElement('div');
+            btn.className = 'puzzle-tile';
+            btn.textContent = tile;
+            btn.onclick = () => selectTile(btn, tile);
+            grid.appendChild(btn);
+        });
+
+        document.getElementById('puzzle-overlay').style.display = 'flex';
+        appendMessage("SYSTEM", "Solve for EXP!");
+    }
+
+    let selectedTile = null;
+    function selectTile(element, value) {
+        if (selectedTile) selectedTile.classList.remove('selected');
+        element.classList.add('selected');
+        selectedTile = element;
+    }
+
+    function solvePuzzle() {
+        if (!selectedTile) {
+            appendMessage("SYSTEM", "Pick answer!");
+            return;
+        }
+        const userAnswer = selectedTile.textContent;
+        if (userAnswer === gameState.puzzleCorrectAnswer) {
+            appendMessage("SYSTEM", "Correct! +500 EXP!");
+            playSoundEffect('victory');
+            gameState.party[gameState.activePartyMember].exp += 500;
+            checkLevelUp();
+            saveGameState();
+        } else {
+            appendMessage("SYSTEM", "Wrong! Try again.");
+            playSoundEffect('defeat');
+        }
+        closePuzzle();
+    }
+
+    function closePuzzle() {
+        gameState.inPuzzle = false;
+        document.getElementById('puzzle-overlay').style.display = 'none';
+        selectedTile = null;
+    }
+
+    // ============ AUDIO ============
     const audioContext = (() => {
         try {
             return new (window.AudioContext || window.webkitAudioContext)();
         } catch(e) {
-            console.log("Web Audio API not available");
             return null;
         }
     })();
@@ -500,59 +666,30 @@
         try {
             const oscillator = audioContext.createOscillator();
             const gain = audioContext.createGain();
-            
             oscillator.connect(gain);
             gain.connect(audioContext.destination);
-            
             oscillator.frequency.value = frequency;
             oscillator.type = type;
-            
-            gain.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gain.gain.setValueAtTime(0.2, audioContext.currentTime);
             gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + duration / 1000);
-            
             oscillator.start(audioContext.currentTime);
             oscillator.stop(audioContext.currentTime + duration / 1000);
-        } catch(e) {
-            console.log("Audio playback error:", e);
-        }
+        } catch(e) {}
     }
 
     function playSoundEffect(type) {
-        switch(type) {
-            case 'encounter': 
-                playSound(800, 100);
-                setTimeout(() => playSound(600, 100), 120);
-                break;
-            case 'attack': 
-                playSound(400, 80);
-                playSound(200, 80);
-                break;
-            case 'hit': 
-                playSound(600, 50);
-                break;
-            case 'victory': 
-                playSound(523, 100);
-                setTimeout(() => playSound(659, 100), 120);
-                setTimeout(() => playSound(784, 200), 240);
-                break;
-            case 'defeat': 
-                playSound(400, 150);
-                setTimeout(() => playSound(300, 150), 160);
-                break;
-            case 'levelup':
-                playSound(523, 100);
-                setTimeout(() => playSound(659, 100), 110);
-                setTimeout(() => playSound(784, 100), 220);
-                break;
-            case 'catch':
-                playSound(800, 50);
-                setTimeout(() => playSound(900, 50), 60);
-                setTimeout(() => playSound(1000, 100), 120);
-                break;
-        }
+        const sounds = {
+            encounter: () => { playSound(800, 100); setTimeout(() => playSound(600, 100), 120); },
+            attack: () => { playSound(400, 80); playSound(200, 80); },
+            hit: () => playSound(600, 50),
+            victory: () => { playSound(523, 100); setTimeout(() => playSound(659, 100), 120); setTimeout(() => playSound(784, 200), 240); },
+            defeat: () => { playSound(400, 150); setTimeout(() => playSound(300, 150), 160); },
+            levelup: () => { playSound(523, 100); setTimeout(() => playSound(659, 100), 110); setTimeout(() => playSound(784, 100), 220); }
+        };
+        if (sounds[type]) sounds[type]();
     }
 
-    // ============ LOCAL STORAGE PERSISTENCE ============
+    // ============ STORAGE ============
     function saveGameState() {
         localStorage.setItem('pokemonGameState', JSON.stringify(gameState));
     }
@@ -562,42 +699,28 @@
         if (saved) {
             Object.assign(gameState, JSON.parse(saved));
             updatePartyDisplay();
-            updateCaughtBadge();
         }
     }
 
     // ============ DOM ELEMENTS ============
     const screen = document.getElementById('screen');
     const input = document.getElementById('player-input');
-    const playerSprite = document.getElementById('player-sprite');
-    const daughtersSprite = document.getElementById('daughters-sprite');
-    const enemySprite = document.getElementById('enemy-sprite');
-    const enemyLabel = document.getElementById('enemy-label');
-    const enemyHpBox = document.getElementById('enemy-hp-box');
-    const enemyHpBar = document.getElementById('enemy-hp');
-    const enemyHpText = document.getElementById('enemy-hp-text');
-    const playerHpBar = document.getElementById('player-hp');
-    const playerHpText = document.getElementById('player-hp-text');
     const goBtn = document.getElementById('go-btn');
     const battleBtn = document.getElementById('battle-btn');
     const centerBtn = document.getElementById('center-btn');
+    const puzzleBtn = document.getElementById('puzzle-btn');
     const attackButtons = document.getElementById('attack-buttons');
-    const battleButtonsDiv = document.getElementById('battle-buttons');
+    const controlButtons = document.getElementById('control-buttons');
     const move1Btn = document.getElementById('move1');
     const move2Btn = document.getElementById('move2');
-    const catchBtn = document.getElementById('catch-btn');
-    const inventoryBadge = document.getElementById('inventory-badge');
-    const caughtCount = document.getElementById('caught-count');
 
     // ============ MESSAGE SYSTEM ============
     function appendMessage(sender, text, type = 'story') {
         const p = document.createElement('p');
-        
         if (sender === 'SYSTEM') type = 'system';
         else if (['MIA', 'ALINA', 'LINO', 'PROFESSOR'].includes(sender)) type = 'character';
-        
         p.className = type;
-        p.innerHTML = `<strong>${sender}:</strong> ${text}`;
+        p.innerHTML = `${sender}: ${text}`;
         screen.appendChild(p);
         screen.scrollTop = screen.scrollHeight;
     }
@@ -606,91 +729,57 @@
         gameState.party.forEach((poke, i) => {
             const elem = document.getElementById(`party-${i}`);
             const hpPercent = Math.round((poke.currentHp / poke.maxHp) * 100);
-            elem.textContent = `${poke.name}\nLv:${poke.level} HP:${hpPercent}%`;
+            elem.innerHTML = `${poke.name}<br>Lv:${poke.level}`;
             if (i === gameState.activePartyMember) {
                 elem.classList.add('active');
-                updateHpBar(playerHpBar, poke.currentHp, poke.maxHp);
-                playerHpText.textContent = `${hpPercent}%`;
             } else {
                 elem.classList.remove('active');
             }
-            if (poke.currentHp <= 0) elem.classList.add('fainted');
-            else elem.classList.remove('fainted');
+            if (poke.currentHp <= 0) {
+                elem.classList.add('fainted');
+            } else {
+                elem.classList.remove('fainted');
+            }
         });
-    }
-
-    function updateHpBar(bar, current, max) {
-        const percentage = Math.max(0, (current / max) * 100);
-        bar.style.width = percentage + '%';
-    }
-
-    function updateCaughtBadge() {
-        if (gameState.caughtPokemon.length > 0) {
-            inventoryBadge.style.display = 'block';
-            caughtCount.textContent = gameState.caughtPokemon.length;
-        }
-    }
-
-    // ============ IMAGE ERROR HANDLING ============
-    function setImageWithFallback(imgElement, url, fallbackUrl = 'https://via.placeholder.com/60?text=?') {
-        imgElement.onerror = () => {
-            imgElement.src = fallbackUrl;
-            imgElement.title = 'Image unavailable';
-        };
-        imgElement.src = url;
     }
 
     // ============ PARTY SWITCHING ============
     function switchPokemon(index) {
         if (!gameState.inBattle) {
-            appendMessage("SYSTEM", "You can only switch Pokémon during battle!");
+            appendMessage("SYSTEM", "Switch in battle!");
             return;
         }
-        
         if (index === gameState.activePartyMember) {
-            appendMessage("SYSTEM", "That Pokémon is already in battle!");
+            appendMessage("SYSTEM", "Already active!");
             return;
         }
-
-        const targetPoke = gameState.party[index];
-        if (targetPoke.currentHp <= 0) {
-            appendMessage("SYSTEM", `${targetPoke.name} is too weak to battle!`);
+        if (gameState.party[index].currentHp <= 0) {
+            appendMessage("SYSTEM", "Fainted!");
             return;
         }
-
         gameState.activePartyMember = index;
-        appendMessage("STORY", `Lino sends out ${targetPoke.name}!`);
+        appendMessage("STORY", `Sent ${gameState.party[index].name}!`);
         updatePartyDisplay();
-        setPlayerSprite();
     }
 
-    function setPlayerSprite() {
-        const activePoke = gameState.party[gameState.activePartyMember];
-        const spriteUrl = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${activePoke.id}.png`;
-        setImageWithFallback(playerSprite, spriteUrl);
-    }
-
-    // ============ EXPLORATION COMMANDS ============
+    // ============ EXPLORATION ============
     function sendAction() {
-        if (gameState.inBattle) {
-            appendMessage("SYSTEM", "You're in battle! Use attack buttons.");
+        if (gameState.inBattle || gameState.inPuzzle) {
+            appendMessage("SYSTEM", "Not now!");
             return;
         }
-
         const action = input.value.trim();
         if (!action) return;
-        
         playSound(440, 100);
         appendMessage("LINO", action);
         input.value = "";
         goBtn.disabled = true;
-
         setTimeout(() => {
             const responses = [
-                `Lino walks ahead with ${gameState.party[gameState.activePartyMember].name} leading. The team is ready for anything!`,
-                `A gentle breeze carries the scent of adventure. Mia maps the terrain while Alina gathers data.`,
-                `You discover a peaceful clearing. A wild Pokémon might appear here...`,
-                `The bond with your team grows stronger with each step. They're excited to battle!`
+                `Team walks ahead...`,
+                `Mia maps terrain...`,
+                `Encounter nearby...`,
+                `Bond grows strong!`
             ];
             appendMessage("STORY", responses[Math.floor(Math.random() * responses.length)]);
             goBtn.disabled = false;
@@ -700,208 +789,159 @@
     // ============ POKÉMON CENTER ============
     function visitPokeCenter() {
         if (gameState.inBattle) {
-            appendMessage("SYSTEM", "You must end the battle first!");
+            appendMessage("SYSTEM", "End battle!");
             return;
         }
-
-        appendMessage("NURSE", "Welcome! Let me heal your Pokémon.");
+        appendMessage("NURSE", "Rest here.");
         gameState.party.forEach(poke => {
             poke.currentHp = poke.maxHp;
         });
         updatePartyDisplay();
         playSoundEffect('victory');
-        appendMessage("SYSTEM", "All Pokémon fully healed!");
+        appendMessage("SYSTEM", "Healed!");
         saveGameState();
     }
 
-    // ============ TURN-BASED BATTLE SYSTEM ============
+    // ============ BATTLE SYSTEM ============
     function triggerWildBattle() {
-        if (gameState.inBattle) {
-            appendMessage("SYSTEM", "Battle already in progress!");
+        if (gameState.inBattle || gameState.inPuzzle) {
+            appendMessage("SYSTEM", "Battle in progress!");
             return;
         }
-
         const activePoke = gameState.party[gameState.activePartyMember];
         if (activePoke.currentHp <= 0) {
-            appendMessage("SYSTEM", `${activePoke.name} is too weak! Switch Pokémon or visit a Pokémon Center.`);
+            appendMessage("SYSTEM", "Switch Pokémon!");
             return;
         }
-
         gameState.inBattle = true;
         gameState.battleTurns = 0;
         gameState.currentEnemy = johtoWilds[Math.floor(Math.random() * johtoWilds.length)];
         gameState.enemyHp = gameState.currentEnemy.maxHp;
         gameState.enemyMaxHp = gameState.currentEnemy.maxHp;
-
         playSoundEffect('encounter');
-        setEnemySprite();
         
-        // UI updates
         battleBtn.disabled = true;
         centerBtn.disabled = true;
+        puzzleBtn.disabled = true;
         goBtn.disabled = true;
         input.disabled = true;
-        enemyHpBox.style.opacity = '1';
-        updateHpBar(enemyHpBar, gameState.enemyHp, gameState.enemyMaxHp);
-        enemyHpText.textContent = `${gameState.enemyHp}/${gameState.enemyMaxHp}`;
-        
         attackButtons.style.display = 'grid';
-        battleButtonsDiv.style.display = 'none';
-
-        // Update move buttons
-        move1Btn.textContent = `🔥 ${activePoke.moves[0]} (${activePoke.movePower[0]}dmg)`;
-        move2Btn.textContent = `❄️ ${activePoke.moves[1]} (${activePoke.movePower[1]}dmg)`;
-
-        appendMessage("SYSTEM", `🎵 Wild Encounter! A wild Lv.4 ${gameState.currentEnemy.name} appears!`);
+        controlButtons.style.display = 'none';
         
-        setTimeout(() => {
-            appendMessage("MIA", `"${activePoke.name} vs ${gameState.currentEnemy.name}! Watch the weakness: ${gameState.currentEnemy.weakness}!"`);
-        }, 800);
-
-        setTimeout(() => {
-            appendMessage("ALINA", `"Go ${activePoke.name}! You've got this!"`);
-        }, 1600);
+        move1Btn.textContent = `${activePoke.moves[0]} (${activePoke.movePower[0]})`;
+        move2Btn.textContent = `${activePoke.moves[1]} (${activePoke.movePower[1]})`;
+        
+        appendMessage("SYSTEM", `${gameState.currentEnemy.name}!`);
+        setTimeout(() => appendMessage("MIA", `Weakness: ${gameState.currentEnemy.weakness}!`), 500);
     }
 
     function executeAttack(attackIndex) {
         if (!gameState.inBattle) return;
-
         const activePoke = gameState.party[gameState.activePartyMember];
         gameState.battleTurns++;
         playSoundEffect('attack');
-
-        let damageDealt = 0;
-        let message = '';
-
+        
         if (attackIndex === 'catch') {
             const catchChance = gameState.currentEnemy.catchRate + (gameState.battleTurns * 0.1);
             if (Math.random() < catchChance) {
-                appendMessage("STORY", "🔴 Pokéball shakes... shakes... caught!");
-                playSoundEffect('catch');
+                appendMessage("STORY", "Caught!");
+                playSoundEffect('victory');
                 gameState.caughtPokemon.push(gameState.currentEnemy.name);
-                updateCaughtBadge();
-                setTimeout(() => endBattle(true, true), 1000);
+                setTimeout(() => endBattle(true), 800);
             } else {
-                appendMessage("STORY", "🔴 Pokéball shakes... it broke free!");
-                playSoundEffect('defeat');
+                appendMessage("STORY", "Escaped!");
             }
         } else if (attackIndex === 'flee') {
             if (Math.random() > 0.4) {
-                appendMessage("STORY", "The team flees safely into the tall grass!");
+                appendMessage("STORY", "Escaped!");
                 endBattle(false);
             } else {
-                appendMessage("STORY", "The wild Pokémon blocks the escape!");
-                message = `${gameState.currentEnemy.name} retaliates!`;
+                appendMessage("STORY", "Blocked!");
             }
         } else {
-            damageDealt = activePoke.movePower[attackIndex] + Math.floor(Math.random() * 15);
-            message = `${activePoke.name} uses ${activePoke.moves[attackIndex]}! Deals ${damageDealt} damage!`;
-            
+            const damageDealt = activePoke.movePower[attackIndex] + Math.floor(Math.random() * 15);
+            appendMessage("LINO", `${activePoke.name} uses ${activePoke.moves[attackIndex]}! ${damageDealt} DMG!`);
             gameState.enemyHp = Math.max(0, gameState.enemyHp - damageDealt);
-            updateHpBar(enemyHpBar, gameState.enemyHp, gameState.enemyMaxHp);
-            enemyHpText.textContent = `${gameState.enemyHp}/${gameState.enemyMaxHp}`;
             playSoundEffect('hit');
-
+            
             if (gameState.enemyHp <= 0) {
                 setTimeout(() => {
-                    appendMessage("SYSTEM", `🎉 The wild ${gameState.currentEnemy.name} fainted! Victory!`, 'victory');
+                    appendMessage("SYSTEM", `Victory!`);
                     playSoundEffect('victory');
                     const expGain = gameState.currentEnemy.maxHp * 20;
                     activePoke.exp += expGain;
-                    
-                    // Check for level up
-                    if (activePoke.exp >= activePoke.level * 100) {
-                        activePoke.level++;
-                        activePoke.maxHp += 5;
-                        activePoke.currentHp = activePoke.maxHp;
-                        appendMessage("SYSTEM", `🌟 ${activePoke.name} reached Level ${activePoke.level}!`, 'victory');
-                        playSoundEffect('levelup');
-                    }
-
-                    appendMessage("SYSTEM", `Gained ${expGain} EXP!`);
+                    checkLevelUp();
+                    appendMessage("SYSTEM", `+${expGain} EXP!`);
                     gameState.caughtPokemon.push(gameState.currentEnemy.name);
-                    updateCaughtBadge();
                     saveGameState();
-                    setTimeout(() => endBattle(true), 1500);
-                }, 600);
+                    setTimeout(() => endBattle(true), 1000);
+                }, 500);
                 return;
             }
         }
-
-        if (message) {
-            appendMessage("LINO", message);
-        }
         
-        // Enemy counter-attack
         if (attackIndex !== 'flee' && attackIndex !== 'catch') {
             setTimeout(() => {
                 const enemyDamage = Math.floor(Math.random() * gameState.currentEnemy.attackDmg) + 5;
                 activePoke.currentHp = Math.max(0, activePoke.currentHp - enemyDamage);
-                appendMessage("STORY", `${gameState.currentEnemy.name} retaliates! ${activePoke.name} takes ${enemyDamage} damage!`);
-                updateHpBar(playerHpBar, activePoke.currentHp, activePoke.maxHp);
-                const hpPercent = Math.round((activePoke.currentHp / activePoke.maxHp) * 100);
-                playerHpText.textContent = `${hpPercent}%`;
+                appendMessage("STORY", `${gameState.currentEnemy.name} attacks! ${enemyDamage} DMG!`);
+                updatePartyDisplay();
                 
                 if (activePoke.currentHp <= 0) {
-                    appendMessage("SYSTEM", `${activePoke.name} was defeated!`);
+                    appendMessage("SYSTEM", `Fainted!`);
                     playSoundEffect('defeat');
-                    
-                    // Auto-switch to next alive Pokémon
                     let switched = false;
                     for (let i = 0; i < gameState.party.length; i++) {
                         if (i !== gameState.activePartyMember && gameState.party[i].currentHp > 0) {
                             switchPokemon(i);
                             switched = true;
-                            setTimeout(() => {
-                                gameState.inBattle = true; // Keep in battle
-                            }, 500);
+                            setTimeout(() => { gameState.inBattle = true; }, 300);
                             return;
                         }
                     }
-                    
-                    if (!switched) {
-                        setTimeout(() => endBattle(false), 1000);
-                    }
+                    if (!switched) setTimeout(() => endBattle(false), 800);
                 }
             }, 1000);
         }
     }
 
-    function endBattle(playerWon, caught = false) {
-        gameState.inBattle = false;
-        attackButtons.style.display = 'none';
-        battleButtonsDiv.style.display = 'block';
-        battleBtn.disabled = false;
-        centerBtn.disabled = false;
-        goBtn.disabled = false;
-        input.disabled = false;
-
-        setTimeout(() => {
-            enemyHpBox.style.opacity = '0';
-            enemyLabel.innerText = "EXPLORING";
-            setImageWithFallback(enemySprite, 'https://via.placeholder.com/60?text=?');
-            gameState.currentEnemy = null;
-        }, 1000);
+    function checkLevelUp() {
+        const activePoke = gameState.party[gameState.activePartyMember];
+        if (activePoke.exp >= activePoke.level * 100) {
+            activePoke.level++;
+            activePoke.maxHp += 5;
+            activePoke.currentHp = activePoke.maxHp;
+            appendMessage("SYSTEM", `Level ${activePoke.level}!`);
+            playSoundEffect('levelup');
+        }
     }
 
-    function setEnemySprite() {
-        if (!gameState.currentEnemy) return;
-        const spriteUrl = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${gameState.currentEnemy.id}.png`;
-        setImageWithFallback(enemySprite, spriteUrl);
-        enemyLabel.innerText = gameState.currentEnemy.name;
+    function endBattle(playerWon) {
+        gameState.inBattle = false;
+        attackButtons.style.display = 'none';
+        controlButtons.style.display = 'grid';
+        battleBtn.disabled = false;
+        centerBtn.disabled = false;
+        puzzleBtn.disabled = false;
+        goBtn.disabled = false;
+        input.disabled = false;
+        gameState.currentEnemy = null;
     }
 
     // ============ INITIALIZATION ============
     window.addEventListener('load', () => {
         loadGameState();
-        setPlayerSprite();
-        setImageWithFallback(daughtersSprite, 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png');
-        appendMessage("SYSTEM", `Game loaded! Experience: ${gameState.experience}`);
+        updatePartyDisplay();
+        appendMessage("SYSTEM", "Welcome!");
     });
 
-    // Save state periodically
     setInterval(saveGameState, 30000);
     window.addEventListener('beforeunload', saveGameState);
+
+    // Keyboard support
+    input.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') sendAction();
+    });
 </script>
 
 </body>
